@@ -1,35 +1,32 @@
-<img src="assets/banner.svg" alt="Aryan Pasreja: AI engineer. I build agents that run in production without a human watching them." width="100%">
+<img src="https://raw.githubusercontent.com/ARAYN7011/ARAYN7011/main/assets/banner.png" alt="Aryan Pasreja: I build AI systems that run in production without a human watching them" width="100%">
 
 # Aryan Pasreja
 
-**AI engineer. I build agents that do real work (calling, writing, ranking, deciding) and I put the safety rules in code, not in the prompt.**
+**AI Applied Engineer. I build AI systems that run in production without a human watching them.**
 
-**Now:** owning production AI systems at [Fello](https://hifello.com), a real-estate AI company. Voice and outbound agents, a daily work list for sales reps, a self-correcting content agent. Most of that code is private, so every claim below links to a public write-up or a merged pull request.
+**Now:** on the GTM AI team at [Fello](https://hifello.com), a real-estate tech company. Since Nov 2026 I own the agents our sales, marketing and customer-success teams work through: the assistants they ask in chat, the outbound agent that writes to prospects, the sales workspace that ranks their day, and the data that tells them who to talk to. Most of the code is private, so every claim below links to a public write-up or a merged pull request where one exists.
 
 ---
 
-## Receipts, not adjectives
+## What I've shipped
 
-| I say | Look at this |
-|---|---|
-| **Put the invariants in code.** A prompt can't guarantee anything, so I don't ask it to. | [Felix Sells](https://github.com/ARAYN7011/felix-sells): an AI teammate that does outbound over email and SMS. The model picks intent; deterministic code gates every send (do-not-contact, call windows, a privacy wall in memory). Write-up with demo video; code private. |
-| **Tell people what to do, don't make them ask.** | [Revenue OS](https://github.com/ARAYN7011/revenue-os): one screen each morning that tells a sales rep what to do today, in order, and why. Every number in its data dictionary carries the query that measured it. |
-| **Measure before you sell, and publish the miss.** | [GEO Audit Playbook](https://github.com/ARAYN7011/geo-audit-playbook): how I measured whether AI assistants recommend a business. My side business closed with zero clients; the write-up says so and keeps the part that worked. |
-| **I fix other people's bugs too.** | 25 merged pull requests across 21 open-source projects in November 2026, for example [Phoenix](https://github.com/phoenixframework/phoenix/pull/6922), [Hex](https://github.com/hexpm/hex/pull/1318), [Psalm](https://github.com/vimeo/psalm/pull/15151), [Excelize](https://github.com/qax-os/excelize/pull/2527), [JSqlParser](https://github.com/JSQLParser/JSqlParser/pull/2939). Small, tested fixes. |
+| | What it is | Proof |
+|---|---|---|
+| **Agent platform** (Oct 2026–now) | A shared backend for the company's AI assistants. They answer pipeline questions, search recorded sales calls, build sheets, charts and pages, and act on internal apps from Google Chat. Reads run as the person asking; every write needs a human yes, and write tools sit behind an allowlist. | Eval suite and 1,900+ automated tests. Cut a slow CRM lookup from 45 s to 1.4 s. |
+| **[Felix Sells](https://github.com/ARAYN7011/felix-sells)** · outbound SDR (Jul 2026–now) | Signal-driven email and SMS. One model decides, another writes, and one compliance gate in code checks do-not-contact, send windows, attempt caps and auto-pause. I also built a native SwiftUI operator app in four days. | 59 frozen eval cases gate every prompt change. The app has 445 tests; screen loads went from 5–12 s to about 300 ms. Write-up with a demo video. |
+| **[Revenue OS](https://github.com/ARAYN7011/revenue-os)** · AI sales workspace (Sep 2026–now) | The daily tool for account executives: a ranked next-action feed, pipeline cleanup, and AI-drafted texts and emails sent in two clicks and written back to the CRM. | A frozen grader passes 85% of real AE messages and catches every deliberately broken draft. Write-up with a demo video. |
+| **Team-size enrichment** | Infers real-estate team size from a name and a company — a signal no vendor sells. | 117 tests, 1,534 req/s on the enqueue path. One run enriched 1,755 records in 86 minutes, with zero pipeline failures. |
+| **Content platform** | Led the blog pipeline through four generations, from an n8n flow to a writer → fact-checker → guardrail → scorer loop. Co-built the rebuild that takes one brief to blog, email and ads, with human review before publishing. | A link allowlist makes hallucinated URLs impossible to publish. |
+| **30-day sales competition** (Feb–Apr 2026) | Daily scoring, an automated weekly bracket, and an AI cold-call practice coach over realtime voice. | About 3,969 scored entries from a live cohort. |
+| **[GEO Audit Playbook](https://github.com/ARAYN7011/geo-audit-playbook)** | How I measured whether AI assistants recommend a business. | I closed the side business with zero clients; the write-up keeps the method that worked. |
+| **Open source** | 25 merged pull requests across 21 projects in November 2026, including [Phoenix](https://github.com/phoenixframework/phoenix/pull/6922), [Hex](https://github.com/hexpm/hex/pull/1318), [Psalm](https://github.com/vimeo/psalm/pull/15151), [Excelize](https://github.com/qax-os/excelize/pull/2527) and [JSqlParser](https://github.com/JSQLParser/JSqlParser/pull/2939). | Small, tested fixes. |
 
-## What I've shipped (numbers from my public write-ups)
+## How I work
 
-- **Autonomous voice agent** that cold-calls and books its own meetings over Twilio and ElevenLabs. Do-not-call, call windows and disclosure rules are gates in code, checked before the phone rings.
-- **A team-size signal no data vendor sells**, inferred from an agent's own website. 117 tests. One run enriched 1,755 records in 86 minutes with zero pipeline failures.
-- **Arthur, a blog agent that corrects itself.** Writer, fact-checker, guardrail and scorer loop until a draft clears the bar. A link allowlist makes hallucinated URLs impossible to publish.
-- **A 30-day sales competition platform** that ran a real cohort: automated brackets, about 3,969 scored entries, and an AI cold-call practice coach.
-
-## How I think about agents
-
-1. **Evals before the agent.** Prompts are deployment artifacts. Changes ship only after clearing a frozen eval set, plus a live simulation that has caught regressions unit tests passed.
-2. **Design for the model being wrong.** Sliding-window health checks, no retries on billing errors, and "unknown" kept distinct from "known to be empty".
-3. **Third-party text gets a code-level guard,** not a prompt instruction.
-4. **Write the postmortem into the repo.** The next engineer should inherit the lesson.
+1. **Put the invariants in code, never in the prompt.** A prompt can't guarantee anything, so I don't ask it to.
+2. **Treat prompts as deployment artifacts.** They are versioned, and they ship only after clearing frozen evals and tests against real conversations.
+3. **Design for the model being wrong.** Capped retry budgets, null over a wrong answer, and a named failure taxonomy, so "success rate is 40%" becomes a ranked list of what to fix next.
+4. **Sit with the people who use the thing,** and own the outcome, not the ticket.
 
 ## Mistakes I've published
 
@@ -38,8 +35,8 @@
 
 ---
 
-**Stack:** Python · TypeScript · Next.js · FastAPI · Postgres/Supabase · Twilio · ElevenLabs · OpenRouter · MCP · Playwright · Railway
+**Path:** [Fello](https://hifello.com) · AI Applied Engineer, GTM AI Agents · Sep 2025 → now · Monarch Labs · AI Automation Engineer (freelance) · May → Sep 2025 — a viral-story-to-newsletter pipeline; the client reported getting 3–4 hours a day back · RePut.ai · Junior Software Developer · Feb → Jun 2025 — hiring-flow automation (Slack, ClickUp, Calendly, DocuSign) and a voice-chat-with-PDFs tool · B.Tech, Computer Science, VIT · 2021 → 2025 · Salesforce Certified AI Associate
 
-**Path:** Fello (AI Applied Engineer, 2025 to now) · Monarch Labs (AI engineer, freelance, 2025) · RePut.ai (junior developer, 2025) · B.Tech Computer Science, VIT (2021 to 2025) · Salesforce Certified AI Associate
+**Stack:** Python · TypeScript · Next.js · FastAPI · Postgres/Supabase · Celery/Redis · Claude API · MCP · OpenRouter · ElevenLabs · Twilio · Langfuse · SwiftUI · Docker · Railway
 
 [LinkedIn](https://www.linkedin.com/in/aryan-pasreja/) · [Email](mailto:aryanpasreja@gmail.com)
